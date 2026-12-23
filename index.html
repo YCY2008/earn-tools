@@ -1,1 +1,180 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>电子工具箱</title></head><body>Coming soon</body></html>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>电子工具箱 - 电阻色环计算器 | 电容代码 | GPA计算 | 在线小工具</title>
+<meta name="description" content="免费在线电子工具箱：电阻色环计算器（4环/5环）、电容代码换算、GPA绩点计算、单位换算、JSON格式化。学生与电子工程师常用工具，无需下载，打开即用。">
+<meta name="keywords" content="电阻色环计算器,色环电阻,电容代码,GPA计算器,绩点计算,单位换算,JSON格式化,电子工具">
+<meta name="author" content="Lennon">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ycy2008.github.io/earn-tools/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="电子工具箱 - 电阻色环计算器等在线小工具">
+<meta property="og:description" content="电阻色环、电容代码、GPA、单位换算、JSON格式化，免费在线使用。">
+<meta property="og:url" content="https://ycy2008.github.io/earn-tools/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"电子工具箱","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"description":"电阻色环计算器、电容代码换算、GPA计算、单位换算、JSON格式化"}
+</script>
+<style>
+:root{--bg:#0f1419;--card:#1a222c;--text:#e6edf3;--muted:#8b98a5;--accent:#2f81f7;--border:#2d3a47}
+@media(prefers-color-scheme:light){:root{--bg:#f6f8fa;--card:#fff;--text:#1f2328;--muted:#656d76;--border:#d0d7de}}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+header{padding:32px 16px 8px;text-align:center}h1{margin:0;font-size:28px}header p{color:var(--muted)}
+nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:12px}
+nav a{color:var(--accent);text-decoration:none;border:1px solid var(--border);padding:6px 14px;border-radius:999px;font-size:14px}
+main{max-width:880px;margin:0 auto;padding:8px 16px 40px}
+section{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;margin:16px 0}
+h2{margin-top:0;font-size:20px}.hint{color:var(--muted);font-size:13px}
+select,input,textarea{background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px;font-size:15px}
+button{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:8px 18px;font-size:15px;cursor:pointer}
+.result{font-size:20px;font-weight:600;margin-top:12px}.result small{color:var(--muted);font-weight:400;font-size:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.bands{display:flex;gap:4px;margin:14px 0}
+.band{width:26px;height:64px;border-radius:4px;border:1px solid var(--border)}
+.body{flex:1;height:64px;background:#d8c49a;border-radius:10px;display:flex;justify-content:center;gap:14px;padding:0 30px}
+.body .band{border:0;height:64px;border-radius:0}
+table{width:100%;border-collapse:collapse}td,th{padding:6px;border-bottom:1px solid var(--border);text-align:left}
+textarea{width:100%;min-height:140px;font-family:ui-monospace,Menlo,monospace}
+.ad{border:1px dashed var(--border);border-radius:12px;padding:18px;text-align:center;color:var(--muted);margin:16px 0;font-size:13px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:24px}
+</style>
+</head>
+<body>
+<header>
+<h1>电子工具箱</h1>
+<p>电阻色环 · 电容代码 · GPA · 单位换算 · JSON 格式化 —— 打开即用</p>
+</header>
+<nav>
+<a href="#resistor">电阻色环</a><a href="#capacitor">电容代码</a><a href="#gpa">GPA计算</a><a href="#unit">单位换算</a><a href="#json">JSON格式化</a>
+</nav>
+<main>
+<!-- 推广位占位：部署后替换为广告联盟/推广链接代码，勿放虚假宣传 -->
+<div class="ad" data-ad-slot="top">[推广位] 学生电子元件 / 开发板优惠推荐（占位）</div>
+
+<section id="resistor">
+<h2>电阻色环计算器</h2>
+<p class="hint">选择环数与颜色，实时计算阻值与误差。贴合电子实验课常用 4 环 / 5 环电阻。</p>
+<div class="row"><label>环数 <select id="rings"><option value="4">4 环</option><option value="5">5 环</option></select></label></div>
+<div class="body" id="preview"></div>
+<div class="row" id="bandSelects"></div>
+<div class="result" id="resResult"></div>
+</section>
+
+<section id="capacitor">
+<h2>电容代码换算</h2>
+<p class="hint">输入三位数字代码（如 104 = 100nF = 0.1µF），或直接输入容值换算。</p>
+<div class="row"><input id="capCode" placeholder="如 104" maxlength="3" inputmode="numeric"><button onclick="capCalc()">换算</button></div>
+<div class="result" id="capResult"></div>
+</section>
+
+<section id="gpa">
+<h2>GPA 绩点计算</h2>
+<p class="hint">按学分加权，4.0 制（90+=4.0，85=3.7，82=3.3，78=3.0，75=2.7，72=2.3，68=2.0，64=1.5，60=1.0）。各校规则不同，仅供参考。</p>
+<table id="gpaTable"><tr><th>课程</th><th>学分</th><th>分数</th><th></th></tr></table>
+<div class="row"><button onclick="addCourse()">+ 添加课程</button><button onclick="gpaCalc()">计算 GPA</button></div>
+<div class="result" id="gpaResult"></div>
+</section>
+
+<section id="unit">
+<h2>单位换算</h2>
+<div class="row">
+<input id="unitVal" type="number" value="1" style="width:120px">
+<select id="unitType">
+<option value="ohm">Ω → kΩ / MΩ</option>
+<option value="farad">µF → nF / pF</option>
+<option value="volt">V → mV / kV</option>
+<option value="amp">A → mA / µA</option>
+<option value="hz">Hz → kHz / MHz</option>
+<option value="inch">英寸 → 厘米</option>
+<option value="lb">磅 → 千克</option>
+</select>
+<button onclick="unitCalc()">换算</button>
+</div>
+<div class="result" id="unitResult"></div>
+</section>
+
+<section id="json">
+<h2>JSON 格式化</h2>
+<textarea id="jsonIn" placeholder='粘贴 JSON，如 {"a":1}'></textarea>
+<div class="row"><button onclick="jsonFmt(false)">格式化</button><button onclick="jsonFmt(true)">压缩</button></div>
+<div class="result" id="jsonResult" style="font-size:14px"></div>
+</section>
+
+<div class="ad" data-ad-slot="bottom">[推广位] 工具书 / 课程 / 云服务器学生优惠（占位）</div>
+</main>
+<footer>电子工具箱 · 免费在线工具 · 计算结果仅供参考，实验请以万用表实测为准</footer>
+
+<script>
+const COLORS=[
+{name:"黑",v:0,hex:"#000"},{name:"棕",v:1,hex:"#8b4513",tol:1},{name:"红",v:2,hex:"#e03131",tol:2},
+{name:"橙",v:3,hex:"#f08c00"},{name:"黄",v:4,hex:"#f5d90a"},{name:"绿",v:5,hex:"#2f9e44",tol:0.5},
+{name:"蓝",v:6,hex:"#1971c2",tol:0.25},{name:"紫",v:7,hex:"#7048e8",tol:0.1},{name:"灰",v:8,hex:"#868e96",tol:0.05},
+{name:"白",v:9,hex:"#fff"},{name:"金",v:-1,hex:"#d4af37",tol:5},{name:"银",v:-2,hex:"#c0c0c0",tol:10}];
+function fmtOhm(r){if(r>=1e6)return (r/1e6).toPrecision(4).replace(/\.?0+$/,"")+" MΩ";if(r>=1e3)return (r/1e3).toPrecision(4).replace(/\.?0+$/,"")+" kΩ";return r.toPrecision(4).replace(/\.?0+$/,"")+" Ω"}
+function buildBands(){
+ const n=+document.getElementById("rings").value,wrap=document.getElementById("bandSelects");wrap.innerHTML="";
+ const defaults=n===4?[1,0,2,10]:[1,0,0,1,10];
+ for(let i=0;i<n;i++){
+  const sel=document.createElement("select");sel.id="band"+i;sel.onchange=resCalc;
+  const isTol=i===n-1,isMult=i===n-2;
+  COLORS.forEach((c,idx)=>{
+   if(isTol&&c.tol===undefined)return;
+   if(!isTol&&!isMult&&idx>9)return;
+   const o=document.createElement("option");o.value=idx;o.textContent=(isTol?"误差·":isMult?"倍率·":"第"+(i+1)+"环·")+c.name;sel.appendChild(o);
+  });
+  sel.value=defaults[i];wrap.appendChild(sel);
+ }
+ resCalc();
+}
+function resCalc(){
+ const n=+document.getElementById("rings").value;let digits="",preview=document.getElementById("preview");preview.innerHTML="";
+ for(let i=0;i<n;i++){
+  const c=COLORS[+document.getElementById("band"+i).value];
+  const d=document.createElement("div");d.className="band";d.style.background=c.hex;preview.appendChild(d);
+  if(i<n-2)digits+=c.v;
+ }
+ const mult=COLORS[+document.getElementById("band"+(n-2)).value].v;
+ const tol=COLORS[+document.getElementById("band"+(n-1)).value].tol;
+ const r=parseInt(digits,10)*Math.pow(10,mult);
+ document.getElementById("resResult").innerHTML=fmtOhm(r)+" <small>±"+tol+"%（"+fmtOhm(r*(1-tol/100))+" ~ "+fmtOhm(r*(1+tol/100))+"）</small>";
+}
+document.getElementById("rings").onchange=buildBands;buildBands();
+
+function capCalc(){
+ const s=document.getElementById("capCode").value.trim(),out=document.getElementById("capResult");
+ if(!/^\d{3}$/.test(s)){out.textContent="请输入三位数字代码，如 104";return}
+ const pf=parseInt(s.slice(0,2),10)*Math.pow(10,+s[2]);
+ out.innerHTML=pf.toLocaleString()+" pF <small>= "+(pf/1e3)+" nF = "+(pf/1e6)+" µF</small>";
+}
+function addCourse(name="",credit="",score=""){
+ const t=document.getElementById("gpaTable"),tr=document.createElement("tr");
+ tr.innerHTML='<td><input placeholder="课程名" value="'+name+'"></td><td><input type="number" step="0.5" style="width:70px" value="'+credit+'"></td><td><input type="number" style="width:70px" value="'+score+'"></td><td><button onclick="this.closest(\'tr\').remove()">删</button></td>';
+ t.appendChild(tr);
+}
+addCourse("高等数学",5,"");addCourse("C语言程序设计",3,"");addCourse("大学英语",2,"");
+function points(s){const m=[[90,4],[85,3.7],[82,3.3],[78,3],[75,2.7],[72,2.3],[68,2],[64,1.5],[60,1]];for(const[a,b]of m)if(s>=a)return b;return 0}
+function gpaCalc(){
+ let tc=0,tp=0;
+ document.querySelectorAll("#gpaTable tr").forEach((tr,i)=>{
+  if(!i)return;const inp=tr.querySelectorAll("input"),c=parseFloat(inp[1].value),s=parseFloat(inp[2].value);
+  if(c>0&&s>=0){tc+=c;tp+=c*points(s)}
+ });
+ document.getElementById("gpaResult").innerHTML=tc?("GPA "+(tp/tc).toFixed(3)+" <small>总学分 "+tc+"</small>"):"请填写学分与分数";
+}
+function unitCalc(){
+ const v=parseFloat(document.getElementById("unitVal").value),t=document.getElementById("unitType").value,out=document.getElementById("unitResult");
+ const map={ohm:v+" Ω = "+v/1e3+" kΩ = "+v/1e6+" MΩ",farad:v+" µF = "+v*1e3+" nF = "+v*1e6+" pF",
+ volt:v+" V = "+v*1e3+" mV = "+v/1e3+" kV",amp:v+" A = "+v*1e3+" mA = "+v*1e6+" µA",
+ hz:v+" Hz = "+v/1e3+" kHz = "+v/1e6+" MHz",inch:v+" 英寸 = "+(v*2.54).toFixed(3)+" 厘米",lb:v+" 磅 = "+(v*0.453592).toFixed(3)+" 千克"};
+ out.textContent=isNaN(v)?"请输入数字":map[t];
+}
+function jsonFmt(min){
+ const el=document.getElementById("jsonIn"),out=document.getElementById("jsonResult");
+ try{el.value=JSON.stringify(JSON.parse(el.value),null,min?0:2);out.textContent="✓ 合法 JSON"}
+ catch(e){out.textContent="✗ 解析失败："+e.message}
+}
+</script>
+</body>
+</html>
