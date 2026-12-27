@@ -83,8 +83,10 @@ td button:hover{background:transparent;text-decoration:underline}
 .calc-keys .eq:hover{background:var(--blue-hover)}
 .ad{color:var(--muted);font-size:13px;text-align:center;padding:14px 0}
 footer{max-width:980px;width:100%;margin:0 auto;padding:22px;color:var(--muted);font-size:13px;border-top:1px solid var(--hairline)}
+:root[data-theme="dark"]{color-scheme:dark}
+:root[data-theme="light"]{color-scheme:light}
 @media(prefers-color-scheme:dark){
-  :root{
+  :root:not([data-theme]){
     --bg:#000;--card:#1d1d1f;--text:#f5f5f7;--muted:#a1a1a6;
     --link:#2997ff;--hairline:rgba(255,255,255,.14);
     --field:#2c2c2e;--field-border:#424245;--nav-bg:rgba(22,22,23,.8);
@@ -92,6 +94,13 @@ footer{max-width:980px;width:100%;margin:0 auto;padding:22px;color:var(--muted);
   .calc-keys button:hover,#unitSwap:hover{background:#3a3a3c}
   section,.tool-list a{box-shadow:none}
 }
+  :root[data-theme="dark"]{
+    --bg:#000;--card:#1d1d1f;--text:#f5f5f7;--muted:#a1a1a6;
+    --link:#2997ff;--hairline:rgba(255,255,255,.14);
+    --field:#2c2c2e;--field-border:#424245;--nav-bg:rgba(22,22,23,.8);
+  }
+  :root[data-theme="dark"] .calc-keys button:hover,:root[data-theme="dark"] #unitSwap:hover{background:#3a3a3c}
+  :root[data-theme="dark"] section,:root[data-theme="dark"] .tool-list a{box-shadow:none}
 @media(max-width:760px){
   header{padding:48px 20px 4px}
   h1{font-size:38px}
@@ -113,4 +122,43 @@ footer{max-width:980px;width:100%;margin:0 auto;padding:22px;color:var(--muted);
   .body{padding:0 22px;gap:11px;height:64px}
   .band{width:23px;height:64px}
   table input{width:100%;min-width:0}
+}
+
+/* —— 深浅切换按钮（导航内） —— */
+.theme-btn{background:var(--field);color:var(--text);border:1px solid var(--hairline);border-radius:980px;padding:4px 12px;font-size:13px;min-height:0;line-height:1.4}
+.theme-btn:hover{background:var(--field);opacity:.75}
+/* —— 苹果动效 —— */
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px) scale(.995)}to{opacity:1;transform:none}}
+header{animation:rise .7s cubic-bezier(.22,1,.36,1) both}
+main>*{animation:rise .7s cubic-bezier(.22,1,.36,1) both}
+main>*:nth-child(2){animation-delay:.06s}
+main>*:nth-child(3){animation-delay:.12s}
+main>*:nth-child(4){animation-delay:.18s}
+main>*:nth-child(5){animation-delay:.24s}
+main>*:nth-child(n+6){animation-delay:.3s}
+.tool-list a{transition:transform .35s cubic-bezier(.34,1.4,.64,1),box-shadow .35s ease,background-color .35s ease}
+.tool-list a:hover{transform:translateY(-3px) scale(1.02)}
+.tool-list a:active{transform:scale(.985)}
+button{transition:background-color .2s ease,transform .18s cubic-bezier(.34,1.56,.64,1),opacity .2s ease}
+button:active{transform:scale(.96)}
+.calc-keys button:active{transform:scale(.93)}
+body,section,.tool-list a,nav,select,input,textarea,.calc-keys button,.seg,.seg-btn{transition:background-color .35s ease,color .35s ease,border-color .35s ease}
+.calc-keys button{transition:background-color .2s ease,transform .18s cubic-bezier(.34,1.56,.64,1),color .35s ease}
+.tool-list a{transition:transform .35s cubic-bezier(.34,1.4,.64,1),box-shadow .35s ease,background-color .35s ease,color .35s ease}
+/* 计算器模式分段控件 */
+.seg{display:inline-flex;background:var(--field);border-radius:980px;padding:3px;margin:0 0 18px;gap:2px}
+.seg-btn{background:transparent;color:var(--muted);border-radius:980px;padding:7px 26px;font-size:15px;min-height:0}
+.seg-btn:hover{background:transparent;color:var(--text)}
+.seg-btn.on{background:var(--card);color:var(--text);box-shadow:0 2px 10px rgba(0,0,0,.10);font-weight:600}
+.calc-keys.simple{grid-template-columns:repeat(4,1fr)}
+.calc-keys.simple button{min-height:64px;font-size:22px;border-radius:16px}
+.calc-keys .op{color:var(--link);font-weight:600}
+.calc-keys[hidden]{display:none}
+.calc-keys{animation:fadeIn .32s cubic-bezier(.22,1,.36,1) both}
+@media(max-width:760px){.calc-keys.simple button{min-height:58px;font-size:20px}.seg-btn{padding:8px 30px}}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .tool-list a:hover,button:active,.calc-keys button:active{transform:none}
 }
