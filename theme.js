@@ -33,4 +33,19 @@
   });
   if(mq.addEventListener)mq.addEventListener("change",apply);
   apply();
+  // 页脚滚动进入：错落淡入上浮（reduced-motion 或无 IO 时直接显示）
+  document.addEventListener("DOMContentLoaded",function(){
+    var foot=document.querySelector("footer");
+    if(!foot)return;
+    if(window.matchMedia("(prefers-reduced-motion: reduce)").matches||!("IntersectionObserver" in window)){
+      foot.classList.add("inview");return;
+    }
+    foot.classList.add("reveal");
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){foot.classList.add("inview");io.disconnect();}
+      });
+    },{threshold:.18,rootMargin:"0px 0px -6% 0px"});
+    io.observe(foot);
+  });
 })();
