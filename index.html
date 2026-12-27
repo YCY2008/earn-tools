@@ -143,14 +143,17 @@ const UNIT_GROUPS=[
  {name:"质量",units:[["磅",0.45359237],["千克",1]]}];
 const unitL=document.getElementById("unitLeft"),unitR=document.getElementById("unitRight"),
  valL=document.getElementById("unitLeftVal"),valR=document.getElementById("unitRightVal");
-UNIT_GROUPS.forEach((g,gi)=>{
- [unitL,unitR].forEach(sel=>{
+function fillUnits(sel,onlyGroup,keep,avoid){
+ sel.innerHTML="";
+ UNIT_GROUPS.forEach((g,gi)=>{
+  if(onlyGroup!==null&&gi!==onlyGroup)return;
   const og=document.createElement("optgroup");og.label=g.name;
   g.units.forEach((u,ui)=>{const o=document.createElement("option");o.value=gi+":"+ui;o.textContent=u[0];og.appendChild(o)});
   sel.appendChild(og);
  });
-});
-unitL.value="0:0";unitR.value="0:1";
+ const vals=[...sel.options].map(o=>o.value);
+ sel.value=vals.includes(keep)?keep:vals.find(v=>v!==avoid)||vals[0];
+}
 function unitFactor(v){const[gi,ui]=v.split(":").map(Number);return{g:gi,f:UNIT_GROUPS[gi].units[ui][1]}}
 function fmtNum(x){
  if(!isFinite(x))return "";
@@ -162,19 +165,32 @@ function fmtNum(x){
 const unitNote=document.getElementById("unitNote");
 function convert(fromVal,fromSel,toVal,toSel){
  const a=unitFactor(fromSel.value),b=unitFactor(toSel.value);
- if(a.g!==b.g){unitNote.textContent="两侧单位不同类，选同类才换算";return}
  unitNote.textContent="";
  const v=parseFloat(fromVal.value);
  if(fromVal.value.trim()===""||isNaN(v)){toVal.value="";return}
  toVal.value=fmtNum(v*a.f/b.f);
 }
+// 一侧选了单位，另一侧只剩同类；选的那侧保留全部，可换类别
+function syncUnits(changed){
+ if(changed==="left"){
+  const keepL=unitL.value,keepR=unitR.value;
+  fillUnits(unitL,null,keepL);
+  fillUnits(unitR,unitFactor(keepL).g,keepR===keepL?"":keepR,keepL);
+ }else{
+  const keepL=unitL.value,keepR=unitR.value;
+  fillUnits(unitR,null,keepR);
+  fillUnits(unitL,unitFactor(keepR).g,keepL===keepR?"":keepL,keepR);
+ }
+}
+fillUnits(unitL,null,"0:0");fillUnits(unitR,0,"0:1");
 valL.addEventListener("input",()=>convert(valL,unitL,valR,unitR));
 valR.addEventListener("input",()=>convert(valR,unitR,valL,unitL));
-unitL.addEventListener("change",()=>convert(valL,unitL,valR,unitR));
-unitR.addEventListener("change",()=>convert(valL,unitL,valR,unitR));
+unitL.addEventListener("change",()=>{syncUnits("left");convert(valL,unitL,valR,unitR)});
+unitR.addEventListener("change",()=>{syncUnits("right");convert(valL,unitL,valR,unitR)});
 document.getElementById("unitSwap").addEventListener("click",()=>{
  [valL.value,valR.value]=[valR.value,valL.value];
- [unitL.value,unitR.value]=[unitR.value,unitL.value];
+ const l=unitL.value,r=unitR.value;
+ fillUnits(unitL,null,r);fillUnits(unitR,unitFactor(r).g,l);
  convert(valL,unitL,valR,unitR);
 });
 convert(valL,unitL,valR,unitR);
