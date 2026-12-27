@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPA计算器 - 电子工具箱</title><meta name="description" content="GPA计算器，免费在线使用。"><link rel="canonical" href="https://ycy2008.github.io/earn-tools/gpa.html"><link rel="stylesheet" href="style.css"></head>
+<body><header><h1>GPA计算器</h1></header><nav><a href="index.html">首页</a><a href="resistor.html">电阻色环</a><a href="calculator.html">计算器</a><a href="capacitor.html">电容代码</a><a href="unit.html">单位换算</a><a href="gpa.html">GPA</a><a href="json.html">JSON</a></nav>
+<main class="single"><div class="ad" data-ad-slot="top"></div><section><h2>GPA</h2>
+<table id="gpaTable"><tr><th>课程</th><th>学分</th><th>分数</th><th></th></tr></table>
+<div class="row"><button onclick="addCourse()">+ 课程</button><button onclick="gpaCalc()">计算</button></div>
+<div class="result" id="gpaResult"></div></section><div class="ad" data-ad-slot="bottom"></div></main>
+<footer>计算结果仅供参考，实验以万用表实测为准。</footer>
+<script>
+function addCourse(name="",credit="",score=""){
+ const t=document.getElementById("gpaTable"),tr=document.createElement("tr");
+ tr.innerHTML='<td><input placeholder="课程名" value="'+name+'"></td><td><input type="number" step="0.5" style="width:70px" value="'+credit+'"></td><td><input type="number" style="width:70px" value="'+score+'"></td><td><button onclick="this.closest(\'tr\').remove()">删</button></td>';
+ t.appendChild(tr);
+}
+addCourse("高等数学",5,"");addCourse("C语言程序设计",3,"");addCourse("大学英语",2,"");
+function points(s){const m=[[90,4],[85,3.7],[82,3.3],[78,3],[75,2.7],[72,2.3],[68,2],[64,1.5],[60,1]];for(const[a,b]of m)if(s>=a)return b;return 0}
+function gpaCalc(){
+ let tc=0,tp=0;
+ document.querySelectorAll("#gpaTable tr").forEach((tr,i)=>{
+  if(!i)return;const inp=tr.querySelectorAll("input"),c=parseFloat(inp[1].value),s=parseFloat(inp[2].value);
+  if(c>0&&s>=0){tc+=c;tp+=c*points(s)}
+ });
+ document.getElementById("gpaResult").innerHTML=tc?("GPA "+(tp/tc).toFixed(3)+" <small>总学分 "+tc+"</small>"):"请填写学分与分数";
+}
+</script></body></html>

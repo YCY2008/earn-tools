@@ -1,0 +1,14 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JSON格式化 - 电子工具箱</title><meta name="description" content="JSON格式化，免费在线使用。"><link rel="canonical" href="https://ycy2008.github.io/earn-tools/json.html"><link rel="stylesheet" href="style.css"></head>
+<body><header><h1>JSON格式化</h1></header><nav><a href="index.html">首页</a><a href="resistor.html">电阻色环</a><a href="calculator.html">计算器</a><a href="capacitor.html">电容代码</a><a href="unit.html">单位换算</a><a href="gpa.html">GPA</a><a href="json.html">JSON</a></nav>
+<main class="single"><div class="ad" data-ad-slot="top"></div><section><h2>JSON</h2>
+<textarea id="jsonIn" placeholder='{"a":1}'></textarea>
+<div class="row"><button onclick="jsonFmt(false)">格式化</button><button onclick="jsonFmt(true)">压缩</button></div>
+<div class="result" id="jsonResult" style="font-size:14px"></div></section><div class="ad" data-ad-slot="bottom"></div></main>
+<footer>计算结果仅供参考，实验以万用表实测为准。</footer>
+<script>
+function jsonFmt(min){
+ const el=document.getElementById("jsonIn"),out=document.getElementById("jsonResult");
+ try{el.value=JSON.stringify(JSON.parse(el.value),null,min?0:2);out.textContent="✓ 合法 JSON"}
+ catch(e){out.textContent="✗ 解析失败："+e.message}
+}</script></body></html>

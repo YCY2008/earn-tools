@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>电阻色环计算器 - 电子工具箱</title><meta name="description" content="电阻色环计算器，免费在线使用。"><link rel="canonical" href="https://ycy2008.github.io/earn-tools/resistor.html"><link rel="stylesheet" href="style.css"></head>
+<body><header><h1>电阻色环计算器</h1></header><nav><a href="index.html">首页</a><a href="resistor.html">电阻色环</a><a href="calculator.html">计算器</a><a href="capacitor.html">电容代码</a><a href="unit.html">单位换算</a><a href="gpa.html">GPA</a><a href="json.html">JSON</a></nav>
+<main class="single"><div class="ad" data-ad-slot="top"></div><section><h2>电阻色环</h2>
+<div class="row"><select id="rings"><option value="4">4 环</option><option value="5">5 环</option></select></div>
+<div class="body" id="preview"></div><div class="row" id="bandSelects"></div>
+<div class="result" id="resResult"></div></section><div class="ad" data-ad-slot="bottom"></div></main>
+<footer>计算结果仅供参考，实验以万用表实测为准。</footer>
+<script>
+const COLORS=[
+{name:"黑",v:0,hex:"#000"},{name:"棕",v:1,hex:"#8b4513",tol:1},{name:"红",v:2,hex:"#e03131",tol:2},
+{name:"橙",v:3,hex:"#f08c00"},{name:"黄",v:4,hex:"#f5d90a"},{name:"绿",v:5,hex:"#2f9e44",tol:0.5},
+{name:"蓝",v:6,hex:"#1971c2",tol:0.25},{name:"紫",v:7,hex:"#7048e8",tol:0.1},{name:"灰",v:8,hex:"#868e96",tol:0.05},
+{name:"白",v:9,hex:"#fff"},{name:"金",v:-1,hex:"#d4af37",tol:5},{name:"银",v:-2,hex:"#c0c0c0",tol:10}];
+function fmtOhm(r){if(r>=1e6)return (r/1e6).toPrecision(4).replace(/\.?0+$/,"")+" MΩ";if(r>=1e3)return (r/1e3).toPrecision(4).replace(/\.?0+$/,"")+" kΩ";return r.toPrecision(4).replace(/\.?0+$/,"")+" Ω"}
+function buildBands(){
+ const n=+document.getElementById("rings").value,wrap=document.getElementById("bandSelects");wrap.innerHTML="";
+ const defaults=n===4?[1,0,2,10]:[1,0,0,1,10];
+ for(let i=0;i<n;i++){
+  const sel=document.createElement("select");sel.id="band"+i;sel.onchange=resCalc;
+  const isTol=i===n-1,isMult=i===n-2;
+  COLORS.forEach((c,idx)=>{
+   if(isTol&&c.tol===undefined)return;
+   if(!isTol&&!isMult&&idx>9)return;
+   const o=document.createElement("option");o.value=idx;o.textContent=(isTol?"误差·":isMult?"倍率·":"第"+(i+1)+"环·")+c.name;sel.appendChild(o);
+  });
+  sel.value=defaults[i];wrap.appendChild(sel);
+ }
+ resCalc();
+}
+function resCalc(){
+ const n=+document.getElementById("rings").value;let digits="",preview=document.getElementById("preview");preview.innerHTML="";
+ for(let i=0;i<n;i++){
+  const c=COLORS[+document.getElementById("band"+i).value];
+  const d=document.createElement("div");d.className="band";d.style.background=c.hex;preview.appendChild(d);
+  if(i<n-2)digits+=c.v;
+ }
+ const mult=COLORS[+document.getElementById("band"+(n-2)).value].v;
+ const tol=COLORS[+document.getElementById("band"+(n-1)).value].tol;
+ const r=parseInt(digits,10)*Math.pow(10,mult);
+ document.getElementById("resResult").innerHTML=fmtOhm(r)+" <small>±"+tol+"%（"+fmtOhm(r*(1-tol/100))+" ~ "+fmtOhm(r*(1+tol/100))+"）</small>";
+}
+document.getElementById("rings").onchange=buildBands;buildBands();
+
+</script></body></html>

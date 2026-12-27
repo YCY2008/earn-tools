@@ -1,0 +1,74 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>单位换算 - 电子工具箱</title><meta name="description" content="单位换算，免费在线使用。"><link rel="canonical" href="https://ycy2008.github.io/earn-tools/unit.html"><link rel="stylesheet" href="style.css"></head>
+<body><header><h1>单位换算</h1></header><nav><a href="index.html">首页</a><a href="resistor.html">电阻色环</a><a href="calculator.html">计算器</a><a href="capacitor.html">电容代码</a><a href="unit.html">单位换算</a><a href="gpa.html">GPA</a><a href="json.html">JSON</a></nav>
+<main class="single"><div class="ad" data-ad-slot="top"></div><section><h2>单位换算</h2>
+<div class="conv">
+<div class="conv-side"><input id="unitLeftVal" type="number" step="any" value="1000" inputmode="decimal" aria-label="左侧数值"><select id="unitLeft" aria-label="左侧单位"></select></div>
+<button id="unitSwap" type="button" title="交换" aria-label="交换左右">⇄</button>
+<div class="conv-side"><input id="unitRightVal" type="number" step="any" inputmode="decimal" aria-label="右侧数值"><select id="unitRight" aria-label="右侧单位"></select></div>
+</div><div class="conv-note" id="unitNote"></div></section><div class="ad" data-ad-slot="bottom"></div></main>
+<footer>计算结果仅供参考，实验以万用表实测为准。</footer>
+<script>
+const UNIT_GROUPS=[
+ {name:"电阻",units:[["Ω",1],["kΩ",1e3],["MΩ",1e6]]},
+ {name:"电容",units:[["pF",1],["nF",1e3],["µF",1e6]]},
+ {name:"电压",units:[["mV",1e-3],["V",1],["kV",1e3]]},
+ {name:"电流",units:[["µA",1e-6],["mA",1e-3],["A",1]]},
+ {name:"频率",units:[["Hz",1],["kHz",1e3],["MHz",1e6]]},
+ {name:"长度",units:[["英寸",2.54],["厘米",1]]},
+ {name:"质量",units:[["磅",0.45359237],["千克",1]]}];
+const unitL=document.getElementById("unitLeft"),unitR=document.getElementById("unitRight"),
+ valL=document.getElementById("unitLeftVal"),valR=document.getElementById("unitRightVal");
+function fillUnits(sel,onlyGroup,keep,avoid){
+ sel.innerHTML="";
+ UNIT_GROUPS.forEach((g,gi)=>{
+  if(onlyGroup!==null&&gi!==onlyGroup)return;
+  const og=document.createElement("optgroup");og.label=g.name;
+  g.units.forEach((u,ui)=>{const o=document.createElement("option");o.value=gi+":"+ui;o.textContent=u[0];og.appendChild(o)});
+  sel.appendChild(og);
+ });
+ const vals=[...sel.options].map(o=>o.value);
+ sel.value=vals.includes(keep)?keep:vals.find(v=>v!==avoid)||vals[0];
+}
+function unitFactor(v){const[gi,ui]=v.split(":").map(Number);return{g:gi,f:UNIT_GROUPS[gi].units[ui][1]}}
+function fmtNum(x){
+ if(!isFinite(x))return "";
+ if(x===0)return "0";
+ const ax=Math.abs(x);
+ if(ax>=1e12||ax<1e-9)return x.toExponential(6).replace(/\.?0+e/,"e");
+ return String(parseFloat(x.toPrecision(10)));
+}
+const unitNote=document.getElementById("unitNote");
+function convert(fromVal,fromSel,toVal,toSel){
+ const a=unitFactor(fromSel.value),b=unitFactor(toSel.value);
+ unitNote.textContent="";
+ const v=parseFloat(fromVal.value);
+ if(fromVal.value.trim()===""||isNaN(v)){toVal.value="";return}
+ toVal.value=fmtNum(v*a.f/b.f);
+}
+// 一侧选了单位，另一侧只剩同类；选的那侧保留全部，可换类别
+function syncUnits(changed){
+ if(changed==="left"){
+  const keepL=unitL.value,keepR=unitR.value;
+  fillUnits(unitL,null,keepL);
+  fillUnits(unitR,unitFactor(keepL).g,keepR===keepL?"":keepR,keepL);
+ }else{
+  const keepL=unitL.value,keepR=unitR.value;
+  fillUnits(unitR,null,keepR);
+  fillUnits(unitL,unitFactor(keepR).g,keepL===keepR?"":keepL,keepR);
+ }
+}
+fillUnits(unitL,null,"0:0");fillUnits(unitR,0,"0:1");
+valL.addEventListener("input",()=>convert(valL,unitL,valR,unitR));
+valR.addEventListener("input",()=>convert(valR,unitR,valL,unitL));
+unitL.addEventListener("change",()=>{syncUnits("left");convert(valL,unitL,valR,unitR)});
+unitR.addEventListener("change",()=>{syncUnits("right");convert(valL,unitL,valR,unitR)});
+document.getElementById("unitSwap").addEventListener("click",()=>{
+ [valL.value,valR.value]=[valR.value,valL.value];
+ const l=unitL.value,r=unitR.value;
+ fillUnits(unitL,null,r);fillUnits(unitR,unitFactor(r).g,l);
+ convert(valL,unitL,valR,unitR);
+});
+convert(valL,unitL,valR,unitR);
+
+</script></body></html>

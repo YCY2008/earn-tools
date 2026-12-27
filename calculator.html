@@ -1,0 +1,71 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>科学计算器 - 电子工具箱</title><meta name="description" content="科学计算器，免费在线使用。"><link rel="canonical" href="https://ycy2008.github.io/earn-tools/calculator.html"><link rel="stylesheet" href="style.css"></head>
+<body><header><h1>科学计算器</h1></header><nav><a href="index.html">首页</a><a href="resistor.html">电阻色环</a><a href="calculator.html">计算器</a><a href="capacitor.html">电容代码</a><a href="unit.html">单位换算</a><a href="gpa.html">GPA</a><a href="json.html">JSON</a></nav>
+<main class="single"><div class="ad" data-ad-slot="top"></div><section><h2>计算器</h2>
+<input id="calcIn" class="calc-display" placeholder="0" autocomplete="off" spellcheck="false" aria-label="算式">
+<div class="calc-keys"><button type="button" class="fn" id="calcDeg">DEG</button><button type="button" class="fn" data-ins="π">π</button><button type="button" class="fn" data-ins="e">e</button><button type="button" class="fn" data-act="clear">C</button><button type="button" class="fn" data-act="back">⌫</button><button type="button" class="fn" data-ins="sin(">sin</button><button type="button" class="fn" data-ins="cos(">cos</button><button type="button" class="fn" data-ins="tan(">tan</button><button type="button" class="fn" data-ins="(">(</button><button type="button" class="fn" data-ins=")">)</button><button type="button" class="fn" data-ins="ln(">ln</button><button type="button" class="fn" data-ins="log(">log</button><button type="button" class="fn" data-ins="sqrt(">√</button><button type="button" class="fn" data-ins="^">x^y</button><button type="button" class="" data-ins="/">÷</button><button type="button" class="" data-ins="7">7</button><button type="button" class="" data-ins="8">8</button><button type="button" class="" data-ins="9">9</button><button type="button" class="" data-ins="*">×</button><button type="button" class="" data-ins="-">-</button><button type="button" class="" data-ins="4">4</button><button type="button" class="" data-ins="5">5</button><button type="button" class="" data-ins="6">6</button><button type="button" class="" data-ins="+">+</button><button type="button" class="fn" data-ins="%">%</button><button type="button" class="" data-ins="1">1</button><button type="button" class="" data-ins="2">2</button><button type="button" class="" data-ins="3">3</button><button type="button" class="fn" data-ins="^2">x²</button><button type="button" class="eq" data-act="eq">=</button><button type="button" class="" data-ins="0">0</button><button type="button" class="" data-ins=".">.</button><button type="button" class="" data-ins="00">00</button><button type="button" class="fn" data-ins="Ans">Ans</button><button type="button" class="fn" data-act="neg">±</button></div>
+<div class="result" id="calcResult"></div></section><div class="ad" data-ad-slot="bottom"></div></main>
+<footer>计算结果仅供参考，实验以万用表实测为准。</footer>
+<script>
+// 科学计算器：递归下降解析，不用 eval
+let calcDegMode=true,calcAns=0;
+const calcIn=document.getElementById("calcIn"),calcOut=document.getElementById("calcResult");
+function calcEval(src){
+ const s=src.replace(/π/g,"pi").replace(/×/g,"*").replace(/÷/g,"/").replace(/√/g,"sqrt").replace(/Ans/g,"ans").replace(/\s+/g,"");
+ let i=0;
+ const peek=()=>s[i],eat=c=>{if(s[i]===c){i++;return true}return false};
+ function expr(){let v=term();while(peek()==="+"||peek()==="-"){const op=s[i++];const r=term();v=op==="+"?v+r:v-r}return v}
+ function term(){let v=factor();for(;;){if(eat("*"))v*=factor();else if(eat("/"))v/=factor();else if(peek()==="("||/[a-z]/.test(peek()||""))v*=factor();else return v}}
+ function factor(){let v=unary();if(eat("^"))v=Math.pow(v,factor());return v}
+ function unary(){if(eat("-"))return -unary();if(eat("+"))return unary();let v=atom();while(eat("%"))v/=100;return v}
+ function atom(){
+  if(eat("(")){const v=expr();if(!eat(")"))throw new Error("括号不配对");return v}
+  const num=/^(\d+\.?\d*|\.\d+)(e[+-]?\d+)?/.exec(s.slice(i));
+  if(num){i+=num[0].length;return parseFloat(num[0])}
+  const name=/^[a-z]+/.exec(s.slice(i));
+  if(name){
+   i+=name[0].length;const n=name[0];
+   if(n==="pi")return Math.PI;
+   if(n==="e")return Math.E;
+   if(n==="ans")return calcAns;
+   const fns={sin:x=>Math.sin(calcDegMode?x*Math.PI/180:x),cos:x=>Math.cos(calcDegMode?x*Math.PI/180:x),tan:x=>Math.tan(calcDegMode?x*Math.PI/180:x),log:x=>Math.log10(x),ln:x=>Math.log(x),sqrt:x=>Math.sqrt(x)};
+   if(!fns[n])throw new Error("未知函数 "+n);
+   if(!eat("("))throw new Error(n+" 后要有 (");
+   const v=expr();if(!eat(")"))throw new Error("括号不配对");
+   return fns[n](v);
+  }
+  throw new Error("算式有误");
+ }
+ if(!s)throw new Error("空算式");
+ const v=expr();
+ if(i<s.length)throw new Error("算式有误");
+ if(!isFinite(v)||isNaN(v))throw new Error("无定义");
+ return v;
+}
+function calcShow(){
+ try{
+  const v=calcEval(calcIn.value);calcAns=v;
+  calcOut.textContent="= "+(Math.abs(v)>=1e12||(v!==0&&Math.abs(v)<1e-9)?v.toExponential(8).replace(/\.?0+e/,"e"):String(parseFloat(v.toPrecision(12))));
+ }catch(e){calcOut.textContent=e.message}
+}
+function calcInsert(t){
+ const a=calcIn.selectionStart??calcIn.value.length,b=calcIn.selectionEnd??a;
+ calcIn.value=calcIn.value.slice(0,a)+t+calcIn.value.slice(b);
+ calcIn.focus();calcIn.setSelectionRange(a+t.length,a+t.length);
+}
+document.querySelectorAll(".calc-keys button").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  if(btn.id==="calcDeg"){calcDegMode=!calcDegMode;btn.textContent=calcDegMode?"DEG":"RAD";return}
+  const act=btn.dataset.act;
+  if(act==="clear"){calcIn.value="";calcOut.textContent="";calcIn.focus()}
+  else if(act==="back"){const a=calcIn.selectionStart??calcIn.value.length;if(a>0){calcIn.value=calcIn.value.slice(0,a-1)+calcIn.value.slice(calcIn.selectionEnd??a);calcIn.focus();calcIn.setSelectionRange(a-1,a-1)}}
+  else if(act==="eq")calcShow();
+  else if(act==="neg"){calcIn.value=calcIn.value.startsWith("-(")&&calcIn.value.endsWith(")")?calcIn.value.slice(2,-1):"-("+calcIn.value+")";calcIn.focus()}
+  else calcInsert(btn.dataset.ins);
+ });
+});
+calcIn.addEventListener("keydown",e=>{
+ if(e.key==="Enter"){e.preventDefault();calcShow()}
+ else if(e.key==="Escape"){calcIn.value="";calcOut.textContent=""}
+});
+</script></body></html>
