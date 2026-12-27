@@ -277,18 +277,26 @@ main.home .ad{padding:10px 0}
   content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;
   background:var(--link);opacity:.35;
   transform:scaleX(0);transform-origin:left;
+  /* 滚出时快速收回重置，滚入时再缓慢展开 */
+  transition:transform .35s cubic-bezier(.22,1,.36,1);
+}
+footer.inview .foot-cols::after{
+  transform:scaleX(1);
   transition:transform 1.2s cubic-bezier(.22,1,.36,1) .35s;
 }
-footer.inview .foot-cols::after{transform:scaleX(1)}
 footer.reveal .foot-cols>div,footer.reveal .foot-legal{
   opacity:0;transform:translateY(26px);filter:blur(6px);
-  transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1),filter .9s cubic-bezier(.22,1,.36,1);
+  /* 滚出快速复位（无延迟），保证再滚入能完整重播 */
+  transition:opacity .3s ease,transform .3s ease,filter .3s ease;
   will-change:opacity,transform,filter;
 }
-footer.reveal.inview .foot-cols>div,footer.reveal.inview .foot-legal{opacity:1;transform:none;filter:blur(0)}
-footer.reveal .foot-cols>div:nth-child(2){transition-delay:.12s}
-footer.reveal .foot-cols>div:nth-child(3){transition-delay:.24s}
-footer.reveal .foot-legal{transition-delay:.38s}
+footer.reveal.inview .foot-cols>div,footer.reveal.inview .foot-legal{
+  opacity:1;transform:none;filter:blur(0);
+  transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1),filter .9s cubic-bezier(.22,1,.36,1);
+}
+footer.reveal.inview .foot-cols>div:nth-child(2){transition-delay:.12s}
+footer.reveal.inview .foot-cols>div:nth-child(3){transition-delay:.24s}
+footer.reveal.inview .foot-legal{transition-delay:.38s}
 .foot-cols h3{display:flex;align-items:center;gap:9px}
 .foot-ico{
   width:30px;height:30px;border-radius:50%;flex:none;

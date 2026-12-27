@@ -33,7 +33,8 @@
   });
   if(mq.addEventListener)mq.addEventListener("change",apply);
   apply();
-  // 页脚滚动进入：错落淡入上浮（reduced-motion 或无 IO 时直接显示）
+  // 页脚滚动动效可重复触发：滚入错落淡入上浮，滚出重置，再滚入重播
+  // （reduced-motion 或无 IO 时直接显示）
   document.addEventListener("DOMContentLoaded",function(){
     var foot=document.querySelector("footer");
     if(!foot)return;
@@ -43,7 +44,7 @@
     foot.classList.add("reveal");
     var io=new IntersectionObserver(function(es){
       es.forEach(function(e){
-        if(e.isIntersecting){foot.classList.add("inview");io.disconnect();}
+        foot.classList.toggle("inview",e.isIntersecting);
       });
     },{threshold:.18,rootMargin:"0px 0px -6% 0px"});
     io.observe(foot);
