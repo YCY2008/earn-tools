@@ -3,19 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>电子工具箱 - 电阻色环计算器 | 电容代码 | GPA计算 | 在线小工具</title>
-<meta name="description" content="免费在线电子工具箱：电阻色环计算器（4环/5环）、电容代码换算、GPA绩点计算、单位换算、JSON格式化。学生与电子工程师常用工具，无需下载，打开即用。">
-<meta name="keywords" content="电阻色环计算器,色环电阻,电容代码,GPA计算器,绩点计算,单位换算,JSON格式化,电子工具">
+<title>电子工具箱 - 电阻色环计算器 | 科学计算器 | 电容代码 | GPA计算</title>
+<meta name="description" content="免费在线电子工具箱：电阻色环计算器（4环/5环）、科学计算器、电容代码换算、GPA绩点计算、单位换算、JSON格式化。学生与电子工程师常用工具，无需下载，打开即用。">
+<meta name="keywords" content="电阻色环计算器,科学计算器,色环电阻,电容代码,GPA计算器,绩点计算,单位换算,JSON格式化,电子工具">
 <meta name="author" content="Lennon">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://ycy2008.github.io/earn-tools/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="电子工具箱 - 电阻色环计算器等在线小工具">
-<meta property="og:description" content="电阻色环、电容代码、GPA、单位换算、JSON格式化，免费在线使用。">
+<meta property="og:description" content="电阻色环、科学计算器、电容代码、GPA、单位换算、JSON格式化，免费在线使用。">
 <meta property="og:url" content="https://ycy2008.github.io/earn-tools/">
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"电子工具箱","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"description":"电阻色环计算器、电容代码换算、GPA计算、单位换算、JSON格式化"}
+{"@context":"https://schema.org","@type":"WebApplication","name":"电子工具箱","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"description":"电阻色环计算器、科学计算器、电容代码换算、GPA计算、单位换算、JSON格式化"}
 </script>
 <style>
 :root{--pcb:#0b3d2e;--pcb2:#082e22;--copper:#c87533;--silk:#e8e3d5;--muted:#9db8a8;--line:#1e5a44;--field:#06231a}
@@ -42,6 +42,12 @@ textarea{width:100%;min-height:150px}
 .conv-side input{font-size:20px;padding:10px}
 #unitSwap{padding:8px 10px;font-size:17px;line-height:1}
 .conv-note{min-height:20px;margin-top:8px;font-size:12px;color:var(--copper)}
+.calc-display{width:100%;font-size:24px;padding:12px;text-align:right}
+.calc-keys{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}
+.calc-keys button{background:var(--field);color:var(--silk);border:1px solid var(--line);padding:11px 2px;font-size:15px}
+.calc-keys button:hover{border-color:var(--copper);color:var(--copper)}
+.calc-keys .eq{background:var(--copper);color:#1a0f06;border-color:var(--copper)}
+.calc-keys .fn{color:var(--muted)}
 .ad{grid-column:1/-1;color:var(--muted);font-size:12px;border-top:1px dashed var(--line);padding-top:10px}
 footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:12px}
 @media(max-width:760px){main{grid-template-columns:1fr}h1{font-size:27px}.result{font-size:24px}}
@@ -49,13 +55,17 @@ footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);fon
 </head>
 <body>
 <header><h1>电子工具箱</h1></header>
-<nav><a href="#resistor">电阻色环</a><a href="#capacitor">电容代码</a><a href="#gpa">GPA</a><a href="#unit">单位换算</a><a href="#json">JSON</a></nav>
+<nav><a href="#resistor">电阻色环</a><a href="#calc">计算器</a><a href="#capacitor">电容代码</a><a href="#gpa">GPA</a><a href="#unit">单位换算</a><a href="#json">JSON</a></nav>
 <main>
 <div class="ad" data-ad-slot="top"></div>
 <section id="resistor"><h2>电阻色环</h2>
 <div class="row"><select id="rings"><option value="4">4 环</option><option value="5">5 环</option></select></div>
 <div class="body" id="preview"></div><div class="row" id="bandSelects"></div>
 <div class="result" id="resResult"></div></section>
+<section id="calc"><h2>计算器</h2>
+<input id="calcIn" class="calc-display" placeholder="0" autocomplete="off" spellcheck="false" aria-label="算式">
+<div class="calc-keys"><button type="button" class="fn" id="calcDeg">DEG</button><button type="button" class="fn" data-ins="π">π</button><button type="button" class="fn" data-ins="e">e</button><button type="button" class="fn" data-act="clear">C</button><button type="button" class="fn" data-act="back">⌫</button><button type="button" class="fn" data-ins="sin(">sin</button><button type="button" class="fn" data-ins="cos(">cos</button><button type="button" class="fn" data-ins="tan(">tan</button><button type="button" class="fn" data-ins="(">(</button><button type="button" class="fn" data-ins=")">)</button><button type="button" class="fn" data-ins="ln(">ln</button><button type="button" class="fn" data-ins="log(">log</button><button type="button" class="fn" data-ins="sqrt(">√</button><button type="button" class="fn" data-ins="^">x^y</button><button type="button" class="" data-ins="/">÷</button><button type="button" class="" data-ins="7">7</button><button type="button" class="" data-ins="8">8</button><button type="button" class="" data-ins="9">9</button><button type="button" class="" data-ins="*">×</button><button type="button" class="" data-ins="-">-</button><button type="button" class="" data-ins="4">4</button><button type="button" class="" data-ins="5">5</button><button type="button" class="" data-ins="6">6</button><button type="button" class="" data-ins="+">+</button><button type="button" class="fn" data-ins="%">%</button><button type="button" class="" data-ins="1">1</button><button type="button" class="" data-ins="2">2</button><button type="button" class="" data-ins="3">3</button><button type="button" class="fn" data-ins="^2">x²</button><button type="button" class="eq" data-act="eq">=</button><button type="button" class="" data-ins="0">0</button><button type="button" class="" data-ins=".">.</button><button type="button" class="" data-ins="00">00</button><button type="button" class="fn" data-ins="Ans">Ans</button><button type="button" class="fn" data-act="neg">±</button></div>
+<div class="result" id="calcResult"></div></section>
 <section id="capacitor"><h2>电容代码</h2>
 <div class="row"><input id="capCode" placeholder="104" maxlength="3" inputmode="numeric"><button onclick="capCalc()">换算</button></div>
 <div class="result" id="capResult"></div></section>
@@ -194,6 +204,68 @@ document.getElementById("unitSwap").addEventListener("click",()=>{
  convert(valL,unitL,valR,unitR);
 });
 convert(valL,unitL,valR,unitR);
+
+// 科学计算器：递归下降解析，不用 eval
+let calcDegMode=true,calcAns=0;
+const calcIn=document.getElementById("calcIn"),calcOut=document.getElementById("calcResult");
+function calcEval(src){
+ const s=src.replace(/π/g,"pi").replace(/×/g,"*").replace(/÷/g,"/").replace(/√/g,"sqrt").replace(/Ans/g,"ans").replace(/\s+/g,"");
+ let i=0;
+ const peek=()=>s[i],eat=c=>{if(s[i]===c){i++;return true}return false};
+ function expr(){let v=term();while(peek()==="+"||peek()==="-"){const op=s[i++];const r=term();v=op==="+"?v+r:v-r}return v}
+ function term(){let v=factor();for(;;){if(eat("*"))v*=factor();else if(eat("/"))v/=factor();else if(peek()==="("||/[a-z]/.test(peek()||""))v*=factor();else return v}}
+ function factor(){let v=unary();if(eat("^"))v=Math.pow(v,factor());return v}
+ function unary(){if(eat("-"))return -unary();if(eat("+"))return unary();let v=atom();while(eat("%"))v/=100;return v}
+ function atom(){
+  if(eat("(")){const v=expr();if(!eat(")"))throw new Error("括号不配对");return v}
+  const num=/^(\d+\.?\d*|\.\d+)(e[+-]?\d+)?/.exec(s.slice(i));
+  if(num){i+=num[0].length;return parseFloat(num[0])}
+  const name=/^[a-z]+/.exec(s.slice(i));
+  if(name){
+   i+=name[0].length;const n=name[0];
+   if(n==="pi")return Math.PI;
+   if(n==="e")return Math.E;
+   if(n==="ans")return calcAns;
+   const fns={sin:x=>Math.sin(calcDegMode?x*Math.PI/180:x),cos:x=>Math.cos(calcDegMode?x*Math.PI/180:x),tan:x=>Math.tan(calcDegMode?x*Math.PI/180:x),log:x=>Math.log10(x),ln:x=>Math.log(x),sqrt:x=>Math.sqrt(x)};
+   if(!fns[n])throw new Error("未知函数 "+n);
+   if(!eat("("))throw new Error(n+" 后要有 (");
+   const v=expr();if(!eat(")"))throw new Error("括号不配对");
+   return fns[n](v);
+  }
+  throw new Error("算式有误");
+ }
+ if(!s)throw new Error("空算式");
+ const v=expr();
+ if(i<s.length)throw new Error("算式有误");
+ if(!isFinite(v)||isNaN(v))throw new Error("无定义");
+ return v;
+}
+function calcShow(){
+ try{
+  const v=calcEval(calcIn.value);calcAns=v;
+  calcOut.textContent="= "+(Math.abs(v)>=1e12||(v!==0&&Math.abs(v)<1e-9)?v.toExponential(8).replace(/\.?0+e/,"e"):String(parseFloat(v.toPrecision(12))));
+ }catch(e){calcOut.textContent=e.message}
+}
+function calcInsert(t){
+ const a=calcIn.selectionStart??calcIn.value.length,b=calcIn.selectionEnd??a;
+ calcIn.value=calcIn.value.slice(0,a)+t+calcIn.value.slice(b);
+ calcIn.focus();calcIn.setSelectionRange(a+t.length,a+t.length);
+}
+document.querySelectorAll(".calc-keys button").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  if(btn.id==="calcDeg"){calcDegMode=!calcDegMode;btn.textContent=calcDegMode?"DEG":"RAD";return}
+  const act=btn.dataset.act;
+  if(act==="clear"){calcIn.value="";calcOut.textContent="";calcIn.focus()}
+  else if(act==="back"){const a=calcIn.selectionStart??calcIn.value.length;if(a>0){calcIn.value=calcIn.value.slice(0,a-1)+calcIn.value.slice(calcIn.selectionEnd??a);calcIn.focus();calcIn.setSelectionRange(a-1,a-1)}}
+  else if(act==="eq")calcShow();
+  else if(act==="neg"){calcIn.value=calcIn.value.startsWith("-(")&&calcIn.value.endsWith(")")?calcIn.value.slice(2,-1):"-("+calcIn.value+")";calcIn.focus()}
+  else calcInsert(btn.dataset.ins);
+ });
+});
+calcIn.addEventListener("keydown",e=>{
+ if(e.key==="Enter"){e.preventDefault();calcShow()}
+ else if(e.key==="Escape"){calcIn.value="";calcOut.textContent=""}
+});
 function jsonFmt(min){
  const el=document.getElementById("jsonIn"),out=document.getElementById("jsonResult");
  try{el.value=JSON.stringify(JSON.parse(el.value),null,min?0:2);out.textContent="✓ 合法 JSON"}
