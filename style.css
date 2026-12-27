@@ -638,3 +638,6 @@ footer.reveal.inview .foot-legal{transition-delay:.38s}
   :root[data-style="anime"] header::after{right:2%}
   :root[data-style="anime"] section:not(.tile),:root[data-style="anime"] .tool-list a{border-radius:24px}
 }
+
+.anime-hero-img{display:none;max-width:min(880px,92vw);width:100%;border-radius:28px;margin:28px auto 0;box-shadow:0 18px 44px rgba(232,67,147,.28)}
+:root[data-style="anime"] .anime-hero-img{display:block}
