@@ -129,7 +129,7 @@ footer{max-width:980px;width:100%;margin:0 auto;padding:22px;color:var(--muted);
   position:fixed;z-index:300;
   top:max(7px,env(safe-area-inset-top));
   right:max(14px,env(safe-area-inset-right));
-  width:38px;height:38px;min-height:0;padding:0;border-radius:50%;
+  width:38px;height:38px;max-width:38px;max-height:38px;min-width:38px;min-height:38px;overflow:hidden;flex:none;padding:0;border-radius:50%;
   display:grid;place-items:center;
   background:var(--nav-bg);color:var(--text);
   border:1px solid var(--hairline);
@@ -139,7 +139,7 @@ footer{max-width:980px;width:100%;margin:0 auto;padding:22px;color:var(--muted);
   cursor:pointer;
   transition:transform .25s cubic-bezier(.34,1.56,.64,1),background-color .35s ease,color .35s ease,box-shadow .25s ease;
 }
-.theme-toggle svg{width:19px;height:19px;display:block}
+.theme-toggle svg{width:19px;height:19px;max-width:19px;max-height:19px;flex:0 0 19px;display:block}
 .theme-toggle:hover{background:var(--nav-bg);transform:scale(1.06);box-shadow:0 4px 14px rgba(0,0,0,.12)}
 .theme-toggle:active{transform:scale(.92)}
 .theme-toggle:focus-visible{outline:3px solid rgba(0,113,227,.45);outline-offset:2px}
@@ -147,8 +147,8 @@ footer{max-width:980px;width:100%;margin:0 auto;padding:22px;color:var(--muted);
 @media(max-width:760px){
   /* 导航横滑时给右上角按钮留位，链接不被遮住 */
   nav{padding-right:60px}
-  .theme-toggle{width:36px;height:36px;top:max(6px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right))}
-  .theme-toggle svg{width:18px;height:18px}
+  .theme-toggle{width:36px;height:36px;max-width:36px;max-height:36px;min-width:36px;min-height:36px;top:max(6px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right))}
+  .theme-toggle svg{width:18px;height:18px;max-width:18px;max-height:18px;flex-basis:18px}
 }
 /* —— 苹果动效 —— */
 @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
