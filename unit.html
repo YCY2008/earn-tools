@@ -10,13 +10,15 @@
 <footer>计算结果仅供参考，实验以万用表实测为准。</footer>
 <script>
 const UNIT_GROUPS=[
+ {name:"长度",units:[["mm 毫米",1e-3],["cm 厘米",1e-2],["m 米",1],["km 千米",1e3],["英寸",0.0254],["英尺",0.3048],["码",0.9144],["英里",1609.344]]},
+ {name:"质量",units:[["mg 毫克",1e-6],["g 克",1e-3],["kg 千克",1],["吨",1e3],["磅",0.45359237],["盎司",0.028349523125]]},
  {name:"电阻",units:[["Ω",1],["kΩ",1e3],["MΩ",1e6]]},
- {name:"电容",units:[["pF",1],["nF",1e3],["µF",1e6]]},
+ {name:"电容",units:[["pF",1],["nF",1e3],["µF",1e6],["mF",1e9]]},
  {name:"电压",units:[["mV",1e-3],["V",1],["kV",1e3]]},
  {name:"电流",units:[["µA",1e-6],["mA",1e-3],["A",1]]},
- {name:"频率",units:[["Hz",1],["kHz",1e3],["MHz",1e6]]},
- {name:"长度",units:[["英寸",2.54],["厘米",1]]},
- {name:"质量",units:[["磅",0.45359237],["千克",1]]}];
+ {name:"频率",units:[["Hz",1],["kHz",1e3],["MHz",1e6],["GHz",1e9]]},
+ {name:"功率",units:[["W",1],["kW",1e3]]},
+ {name:"时间",units:[["s 秒",1],["min 分钟",60],["h 小时",3600]]}];
 const unitL=document.getElementById("unitLeft"),unitR=document.getElementById("unitRight"),
  valL=document.getElementById("unitLeftVal"),valR=document.getElementById("unitRightVal");
 function fillUnits(sel,onlyGroup,keep,avoid){
