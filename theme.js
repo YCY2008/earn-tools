@@ -1,5 +1,5 @@
 // 全站深浅模式：默认跟随系统，localStorage 记忆（auto/light/dark 三态循环）
-// 切换按钮为右下角悬浮圆形按钮，图标随状态变化：半圆=跟随系统，太阳=浅色，月亮=深色
+// 切换按钮为右上角单独小图标按钮（导航栏外固定），图标随状态变化：半圆=跟随系统，太阳=浅色，月亮=深色
 (function(){
   var KEY="earn-theme";
   var mq=window.matchMedia("(prefers-color-scheme: dark)");

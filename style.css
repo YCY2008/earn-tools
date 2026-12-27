@@ -124,29 +124,31 @@ footer{max-width:980px;width:100%;margin:0 auto;padding:22px;color:var(--muted);
   table input{width:100%;min-width:0}
 }
 
-/* —— 深浅切换：右下角悬浮圆形按钮 —— */
-.theme-fab{
-  position:fixed;z-index:200;
-  right:max(20px,env(safe-area-inset-right));
-  bottom:max(20px,env(safe-area-inset-bottom));
-  width:56px;height:56px;padding:0;border-radius:50%;
+/* —— 深浅切换：右上角单独小图标按钮（导航栏外，页面固定） —— */
+.theme-toggle{
+  position:fixed;z-index:300;
+  top:max(7px,env(safe-area-inset-top));
+  right:max(14px,env(safe-area-inset-right));
+  width:38px;height:38px;min-height:0;padding:0;border-radius:50%;
   display:grid;place-items:center;
   background:var(--nav-bg);color:var(--text);
   border:1px solid var(--hairline);
   -webkit-backdrop-filter:saturate(180%) blur(20px);
   backdrop-filter:saturate(180%) blur(20px);
-  box-shadow:0 8px 28px rgba(0,0,0,.16),0 2px 8px rgba(0,0,0,.08);
+  box-shadow:0 2px 10px rgba(0,0,0,.08);
   cursor:pointer;
   transition:transform .25s cubic-bezier(.34,1.56,.64,1),background-color .35s ease,color .35s ease,box-shadow .25s ease;
 }
-.theme-fab svg{width:25px;height:25px;display:block}
-.theme-fab:hover{background:var(--nav-bg);transform:scale(1.07);box-shadow:0 12px 34px rgba(0,0,0,.20),0 3px 10px rgba(0,0,0,.10)}
-.theme-fab:active{transform:scale(.93)}
-.theme-fab:focus-visible{outline:3px solid rgba(0,113,227,.45);outline-offset:3px}
-:root[data-theme="dark"] .theme-fab{box-shadow:0 8px 28px rgba(0,0,0,.55),0 2px 8px rgba(0,0,0,.4)}
+.theme-toggle svg{width:19px;height:19px;display:block}
+.theme-toggle:hover{background:var(--nav-bg);transform:scale(1.06);box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.theme-toggle:active{transform:scale(.92)}
+.theme-toggle:focus-visible{outline:3px solid rgba(0,113,227,.45);outline-offset:2px}
+:root[data-theme="dark"] .theme-toggle{box-shadow:0 2px 10px rgba(0,0,0,.45)}
 @media(max-width:760px){
-  .theme-fab{width:52px;height:52px;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom))}
-  .theme-fab svg{width:23px;height:23px}
+  /* 导航横滑时给右上角按钮留位，链接不被遮住 */
+  nav{padding-right:60px}
+  .theme-toggle{width:36px;height:36px;top:max(6px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right))}
+  .theme-toggle svg{width:18px;height:18px}
 }
 /* —— 苹果动效 —— */
 @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
@@ -181,7 +183,7 @@ body,section,.tool-list a,nav,select,input,textarea,.calc-keys button,.seg,.seg-
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
-  .tool-list a:hover,button:active,.calc-keys button:active{transform:none}
+  .tool-list a:hover,.theme-toggle:hover,button:active,.calc-keys button:active{transform:none}
 }
 
 /* —— 视觉层次（Apple DESIGN.md：明暗交替 tile / 单一 Action Blue / 无渐变） —— */

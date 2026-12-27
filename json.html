@@ -18,4 +18,4 @@ function jsonFmt(min){
  const el=document.getElementById("jsonIn"),out=document.getElementById("jsonResult");
  try{el.value=JSON.stringify(JSON.parse(el.value),null,min?0:2);out.textContent="✓ 合法 JSON"}
  catch(e){out.textContent="✗ 解析失败："+e.message}
-}</script><button type="button" id="themeBtn" class="theme-fab" aria-label="外观：跟随系统，点击切换" title="外观：跟随系统"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" stroke="none"/></svg></button><script src="theme.js"></script></body></html>
+}</script><button type="button" id="themeBtn" class="theme-toggle" aria-label="外观：跟随系统，点击切换" title="外观：跟随系统"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" stroke="none"/></svg></button><script src="theme.js"></script></body></html>
