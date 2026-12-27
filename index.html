@@ -18,94 +18,56 @@
 {"@context":"https://schema.org","@type":"WebApplication","name":"电子工具箱","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"description":"电阻色环计算器、电容代码换算、GPA计算、单位换算、JSON格式化"}
 </script>
 <style>
-:root{--bg:#0f1419;--card:#1a222c;--text:#e6edf3;--muted:#8b98a5;--accent:#2f81f7;--border:#2d3a47}
-@media(prefers-color-scheme:light){:root{--bg:#f6f8fa;--card:#fff;--text:#1f2328;--muted:#656d76;--border:#d0d7de}}
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
-header{padding:32px 16px 8px;text-align:center}h1{margin:0;font-size:28px}header p{color:var(--muted)}
-nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:12px}
-nav a{color:var(--accent);text-decoration:none;border:1px solid var(--border);padding:6px 14px;border-radius:999px;font-size:14px}
-main{max-width:880px;margin:0 auto;padding:8px 16px 40px}
-section{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;margin:16px 0}
-h2{margin-top:0;font-size:20px}.hint{color:var(--muted);font-size:13px}
-select,input,textarea{background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px;font-size:15px}
-button{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:8px 18px;font-size:15px;cursor:pointer}
-.result{font-size:20px;font-weight:600;margin-top:12px}.result small{color:var(--muted);font-weight:400;font-size:14px}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
-.bands{display:flex;gap:4px;margin:14px 0}
-.band{width:26px;height:64px;border-radius:4px;border:1px solid var(--border)}
-.body{flex:1;height:64px;background:#d8c49a;border-radius:10px;display:flex;justify-content:center;gap:14px;padding:0 30px}
-.body .band{border:0;height:64px;border-radius:0}
-table{width:100%;border-collapse:collapse}td,th{padding:6px;border-bottom:1px solid var(--border);text-align:left}
-textarea{width:100%;min-height:140px;font-family:ui-monospace,Menlo,monospace}
-.ad{border:1px dashed var(--border);border-radius:12px;padding:18px;text-align:center;color:var(--muted);margin:16px 0;font-size:13px}
-footer{text-align:center;color:var(--muted);font-size:13px;padding:24px}
+:root{--pcb:#0b3d2e;--pcb2:#082e22;--copper:#c87533;--silk:#e8e3d5;--muted:#9db8a8;--line:#1e5a44;--field:#06231a}
+*{box-sizing:border-box}body{margin:0;background:var(--pcb2);color:var(--silk);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;line-height:1.55}
+header{max-width:1060px;margin:0 auto;padding:44px 20px 6px;display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+h1{margin:0;font-size:34px;letter-spacing:.06em}h1::after{content:"";display:block;height:3px;background:var(--copper);width:72px;margin-top:8px}
+nav{max-width:1060px;margin:0 auto;padding:10px 20px 26px;display:flex;gap:22px;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;border-bottom:1px solid transparent}nav a:hover{color:var(--copper);border-color:var(--copper)}
+main{max-width:1060px;margin:0 auto;padding:0 20px 56px;display:grid;grid-template-columns:7fr 5fr;gap:34px 40px}
+section{border-top:1px solid var(--line);padding-top:18px}
+#resistor{grid-column:1/-1}#json{grid-column:1/-1}
+h2{margin:0 0 16px;font-size:17px;font-weight:600;color:var(--copper);letter-spacing:.08em}
+select,input,textarea{background:var(--field);color:var(--silk);border:1px solid var(--line);border-radius:3px;padding:8px 10px;font:inherit;font-size:14px}
+button{background:var(--copper);color:#1a0f06;border:0;border-radius:3px;padding:8px 16px;font:inherit;font-size:14px;cursor:pointer}
+.result{font-size:30px;margin-top:16px;color:#fff}.result small{color:var(--muted);font-size:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.body{height:72px;background:#d8c49a;border-radius:6px;display:flex;justify-content:center;gap:16px;padding:0 40px;margin:18px 0;max-width:640px}
+.band{width:28px;height:72px}
+table{width:100%;border-collapse:collapse}td,th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left;font-weight:400}
+textarea{width:100%;min-height:150px}
+.ad{grid-column:1/-1;color:var(--muted);font-size:12px;border-top:1px dashed var(--line);padding-top:10px}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:12px}
+@media(max-width:760px){main{grid-template-columns:1fr}h1{font-size:27px}.result{font-size:24px}}
 </style>
 </head>
 <body>
-<header>
-<h1>电子工具箱</h1>
-<p>电阻色环 · 电容代码 · GPA · 单位换算 · JSON 格式化 —— 打开即用</p>
-</header>
-<nav>
-<a href="#resistor">电阻色环</a><a href="#capacitor">电容代码</a><a href="#gpa">GPA计算</a><a href="#unit">单位换算</a><a href="#json">JSON格式化</a>
-</nav>
+<header><h1>电子工具箱</h1></header>
+<nav><a href="#resistor">电阻色环</a><a href="#capacitor">电容代码</a><a href="#gpa">GPA</a><a href="#unit">单位换算</a><a href="#json">JSON</a></nav>
 <main>
-<!-- 推广位占位：部署后替换为广告联盟/推广链接代码，勿放虚假宣传 -->
-<div class="ad" data-ad-slot="top">[推广位] 学生电子元件 / 开发板优惠推荐（占位）</div>
-
-<section id="resistor">
-<h2>电阻色环计算器</h2>
-<p class="hint">选择环数与颜色，实时计算阻值与误差。贴合电子实验课常用 4 环 / 5 环电阻。</p>
-<div class="row"><label>环数 <select id="rings"><option value="4">4 环</option><option value="5">5 环</option></select></label></div>
-<div class="body" id="preview"></div>
-<div class="row" id="bandSelects"></div>
-<div class="result" id="resResult"></div>
-</section>
-
-<section id="capacitor">
-<h2>电容代码换算</h2>
-<p class="hint">输入三位数字代码（如 104 = 100nF = 0.1µF），或直接输入容值换算。</p>
-<div class="row"><input id="capCode" placeholder="如 104" maxlength="3" inputmode="numeric"><button onclick="capCalc()">换算</button></div>
-<div class="result" id="capResult"></div>
-</section>
-
-<section id="gpa">
-<h2>GPA 绩点计算</h2>
-<p class="hint">按学分加权，4.0 制（90+=4.0，85=3.7，82=3.3，78=3.0，75=2.7，72=2.3，68=2.0，64=1.5，60=1.0）。各校规则不同，仅供参考。</p>
+<div class="ad" data-ad-slot="top"></div>
+<section id="resistor"><h2>电阻色环</h2>
+<div class="row"><select id="rings"><option value="4">4 环</option><option value="5">5 环</option></select></div>
+<div class="body" id="preview"></div><div class="row" id="bandSelects"></div>
+<div class="result" id="resResult"></div></section>
+<section id="capacitor"><h2>电容代码</h2>
+<div class="row"><input id="capCode" placeholder="104" maxlength="3" inputmode="numeric"><button onclick="capCalc()">换算</button></div>
+<div class="result" id="capResult"></div></section>
+<section id="unit"><h2>单位换算</h2>
+<div class="row"><input id="unitVal" type="number" value="1" style="width:110px">
+<select id="unitType"><option value="ohm">Ω → kΩ / MΩ</option><option value="farad">µF → nF / pF</option><option value="volt">V → mV / kV</option><option value="amp">A → mA / µA</option><option value="hz">Hz → kHz / MHz</option><option value="inch">英寸 → 厘米</option><option value="lb">磅 → 千克</option></select>
+<button onclick="unitCalc()">换算</button></div><div class="result" id="unitResult"></div></section>
+<section id="gpa"><h2>GPA</h2>
 <table id="gpaTable"><tr><th>课程</th><th>学分</th><th>分数</th><th></th></tr></table>
-<div class="row"><button onclick="addCourse()">+ 添加课程</button><button onclick="gpaCalc()">计算 GPA</button></div>
-<div class="result" id="gpaResult"></div>
-</section>
-
-<section id="unit">
-<h2>单位换算</h2>
-<div class="row">
-<input id="unitVal" type="number" value="1" style="width:120px">
-<select id="unitType">
-<option value="ohm">Ω → kΩ / MΩ</option>
-<option value="farad">µF → nF / pF</option>
-<option value="volt">V → mV / kV</option>
-<option value="amp">A → mA / µA</option>
-<option value="hz">Hz → kHz / MHz</option>
-<option value="inch">英寸 → 厘米</option>
-<option value="lb">磅 → 千克</option>
-</select>
-<button onclick="unitCalc()">换算</button>
-</div>
-<div class="result" id="unitResult"></div>
-</section>
-
-<section id="json">
-<h2>JSON 格式化</h2>
-<textarea id="jsonIn" placeholder='粘贴 JSON，如 {"a":1}'></textarea>
+<div class="row"><button onclick="addCourse()">+ 课程</button><button onclick="gpaCalc()">计算</button></div>
+<div class="result" id="gpaResult"></div></section>
+<section id="json"><h2>JSON</h2>
+<textarea id="jsonIn" placeholder='{"a":1}'></textarea>
 <div class="row"><button onclick="jsonFmt(false)">格式化</button><button onclick="jsonFmt(true)">压缩</button></div>
-<div class="result" id="jsonResult" style="font-size:14px"></div>
-</section>
-
-<div class="ad" data-ad-slot="bottom">[推广位] 工具书 / 课程 / 云服务器学生优惠（占位）</div>
+<div class="result" id="jsonResult" style="font-size:14px"></div></section>
+<div class="ad" data-ad-slot="bottom"></div>
 </main>
-<footer>电子工具箱 · 免费在线工具 · 计算结果仅供参考，实验请以万用表实测为准</footer>
-
+<footer>计算结果仅供参考，实验以万用表实测为准。</footer>
 <script>
 const COLORS=[
 {name:"黑",v:0,hex:"#000"},{name:"棕",v:1,hex:"#8b4513",tol:1},{name:"红",v:2,hex:"#e03131",tol:2},
