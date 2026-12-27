@@ -41,6 +41,7 @@ textarea{width:100%;min-height:150px}
 .conv-side input,.conv-side select{width:100%;min-width:0}
 .conv-side input{font-size:20px;padding:10px}
 #unitSwap{padding:8px 10px;font-size:17px;line-height:1}
+.conv-note{min-height:20px;margin-top:8px;font-size:12px;color:var(--copper)}
 .ad{grid-column:1/-1;color:var(--muted);font-size:12px;border-top:1px dashed var(--line);padding-top:10px}
 footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:12px}
 @media(max-width:760px){main{grid-template-columns:1fr}h1{font-size:27px}.result{font-size:24px}}
@@ -63,7 +64,7 @@ footer{max-width:1060px;margin:0 auto;padding:0 20px 36px;color:var(--muted);fon
 <div class="conv-side"><input id="unitLeftVal" type="number" step="any" value="1000" inputmode="decimal" aria-label="左侧数值"><select id="unitLeft" aria-label="左侧单位"></select></div>
 <button id="unitSwap" type="button" title="交换" aria-label="交换左右">⇄</button>
 <div class="conv-side"><input id="unitRightVal" type="number" step="any" inputmode="decimal" aria-label="右侧数值"><select id="unitRight" aria-label="右侧单位"></select></div>
-</div></section>
+</div><div class="conv-note" id="unitNote"></div></section>
 <section id="gpa"><h2>GPA</h2>
 <table id="gpaTable"><tr><th>课程</th><th>学分</th><th>分数</th><th></th></tr></table>
 <div class="row"><button onclick="addCourse()">+ 课程</button><button onclick="gpaCalc()">计算</button></div>
@@ -158,24 +159,19 @@ function fmtNum(x){
  if(ax>=1e12||ax<1e-9)return x.toExponential(6).replace(/\.?0+e/,"e");
  return String(parseFloat(x.toPrecision(10)));
 }
+const unitNote=document.getElementById("unitNote");
 function convert(fromVal,fromSel,toVal,toSel){
+ const a=unitFactor(fromSel.value),b=unitFactor(toSel.value);
+ if(a.g!==b.g){unitNote.textContent="两侧单位不同类，选同类才换算";return}
+ unitNote.textContent="";
  const v=parseFloat(fromVal.value);
  if(fromVal.value.trim()===""||isNaN(v)){toVal.value="";return}
- toVal.value=fmtNum(v*unitFactor(fromSel.value).f/unitFactor(toSel.value).f);
-}
-function syncGroup(changed,other){
- // 选了新类别时，另一侧跟到同类别的相邻单位
- const g=unitFactor(changed.value).g;
- if(unitFactor(other.value).g!==g){
-  const ui=+changed.value.split(":")[1];
-  other.value=g+":"+Math.min(ui+1,UNIT_GROUPS[g].units.length-1);
-  if(other.value===changed.value)other.value=g+":"+Math.max(ui-1,0);
- }
+ toVal.value=fmtNum(v*a.f/b.f);
 }
 valL.addEventListener("input",()=>convert(valL,unitL,valR,unitR));
 valR.addEventListener("input",()=>convert(valR,unitR,valL,unitL));
-unitL.addEventListener("change",()=>{syncGroup(unitL,unitR);convert(valL,unitL,valR,unitR)});
-unitR.addEventListener("change",()=>{syncGroup(unitR,unitL);convert(valL,unitL,valR,unitR)});
+unitL.addEventListener("change",()=>convert(valL,unitL,valR,unitR));
+unitR.addEventListener("change",()=>convert(valL,unitL,valR,unitR));
 document.getElementById("unitSwap").addEventListener("click",()=>{
  [valL.value,valR.value]=[valR.value,valL.value];
  [unitL.value,unitR.value]=[unitR.value,unitL.value];
