@@ -242,3 +242,19 @@ main.home .ad{padding:10px 0}
   .foot-cols{grid-template-columns:1fr 1fr;gap:24px}
   footer{padding:44px 20px 28px}
 }
+
+/* —— GPA 表格响应式：固定布局 + 输入框不溢出 —— */
+.gpa-table{table-layout:fixed;width:100%}
+.gpa-table .col-course{width:46%}
+.gpa-table .col-num{width:20%}
+.gpa-table .col-del{width:14%}
+.gpa-table th,.gpa-table td{padding:10px 6px;min-width:0}
+.gpa-table input{width:100%;min-width:0;box-sizing:border-box;padding:10px 8px}
+.gpa-table td button{white-space:nowrap;padding:6px 4px}
+@media(max-width:760px){
+  .gpa-table th,.gpa-table td{padding:8px 3px}
+  .gpa-table input{padding:9px 6px;font-size:16px}
+  .gpa-table .col-course{width:44%}
+  .gpa-table .col-num{width:21%}
+  .gpa-table .col-del{width:14%}
+}
